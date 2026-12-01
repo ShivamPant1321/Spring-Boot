@@ -12,4 +12,6 @@ public interface PatientService {
     List<PatientDto> getAllPatient();
 
     PatientDto getPatientById(Long id);
+
+    PatientDto deletePatientById(Long id);
 }

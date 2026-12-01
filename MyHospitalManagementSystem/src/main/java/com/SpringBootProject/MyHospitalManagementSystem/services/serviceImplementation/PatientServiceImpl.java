@@ -36,4 +36,12 @@ public class PatientServiceImpl implements PatientService {
         Patient patient = patientRepository.findById(id).orElseThrow();
         return modelMapper.map(patient, PatientDto.class);
     }
+
+    @Override
+    public PatientDto deletePatientById(Long id) {
+        Patient patient = patientRepository.findById(id).orElseThrow();
+        PatientDto patientDto = modelMapper.map(patient, PatientDto.class);
+        patientRepository.delete(patient);
+        return patientDto;
+    }
 }

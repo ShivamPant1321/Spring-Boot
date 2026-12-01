@@ -7,10 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -30,6 +27,12 @@ public class NurseController {
     @GetMapping("/{id}")
     private ResponseEntity<NurseDto> getNurseById(@PathVariable Long id){
         return ResponseEntity.status(HttpStatus.OK).body(nurseService.getNurseById(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteNurseById(@PathVariable Long id){
+        nurseService.deleteNurseById(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
 }

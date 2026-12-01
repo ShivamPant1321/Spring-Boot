@@ -8,4 +8,6 @@ public interface NurseService {
     List<NurseDto> getAllNurses();
 
     NurseDto getNurseById(Long id);
+
+    void deleteNurseById(Long id);
 }

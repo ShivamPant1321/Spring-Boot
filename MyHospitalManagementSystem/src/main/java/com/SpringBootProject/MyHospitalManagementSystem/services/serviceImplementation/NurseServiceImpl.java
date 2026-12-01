@@ -35,4 +35,10 @@ public class NurseServiceImpl implements NurseService {
         Nurse nurse = nurseRepository.findById(id).orElseThrow();
         return modelMapper.map(nurse, NurseDto.class);
     }
+
+    @Override
+    public void deleteNurseById(Long id) {
+        Nurse nurse = nurseRepository.findById(id).orElseThrow();
+        nurseRepository.delete(nurse);
+    }
 }

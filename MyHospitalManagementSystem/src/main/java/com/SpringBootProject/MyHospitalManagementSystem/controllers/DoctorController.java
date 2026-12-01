@@ -5,11 +5,9 @@ import com.SpringBootProject.MyHospitalManagementSystem.services.DoctorService;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -30,5 +28,11 @@ public class DoctorController {
     @GetMapping("/{id}")
     public DoctorDto getDoctorById(@PathVariable Long id){
         return doctorService.getDoctorById(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteDoctorById(@PathVariable Long id){
+        doctorService.deleteDoctorById(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }
