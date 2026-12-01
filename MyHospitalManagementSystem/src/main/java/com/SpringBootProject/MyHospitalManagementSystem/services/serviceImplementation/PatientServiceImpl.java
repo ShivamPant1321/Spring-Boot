@@ -1,16 +1,17 @@
 package com.SpringBootProject.MyHospitalManagementSystem.services.serviceImplementation;
 
+import com.SpringBootProject.MyHospitalManagementSystem.dto.CreatePatientDto;
 import com.SpringBootProject.MyHospitalManagementSystem.dto.PatientDto;
 import com.SpringBootProject.MyHospitalManagementSystem.entity.Patient;
 import com.SpringBootProject.MyHospitalManagementSystem.repository.PatientRepository;
 import com.SpringBootProject.MyHospitalManagementSystem.services.PatientService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -38,10 +39,18 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
-    public PatientDto deletePatientById(Long id) {
+    public void deletePatientById(Long id) {
         Patient patient = patientRepository.findById(id).orElseThrow();
         PatientDto patientDto = modelMapper.map(patient, PatientDto.class);
         patientRepository.delete(patient);
-        return patientDto;
+    }
+
+    @Override
+    @Transactional
+    public PatientDto createPatient(CreatePatientDto createPatientDto) {
+        Patient patient = new Patient();
+        modelMapper.map(createPatientDto, patient);
+        patientRepository.save(patient);
+        return modelMapper.map(patient, PatientDto.class);
     }
 }

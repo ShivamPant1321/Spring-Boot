@@ -1,5 +1,6 @@
 package com.SpringBootProject.MyHospitalManagementSystem.controllers;
 
+import com.SpringBootProject.MyHospitalManagementSystem.dto.CreatePatientDto;
 import com.SpringBootProject.MyHospitalManagementSystem.dto.PatientDto;
 import com.SpringBootProject.MyHospitalManagementSystem.services.PatientService;
 import lombok.*;
@@ -32,6 +33,11 @@ public class PatientController {
     public ResponseEntity<Void> deletePatientById(@PathVariable Long id){
         patientService.deletePatientById(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+
+    @PostMapping
+    public ResponseEntity<PatientDto> savePatient(@RequestBody CreatePatientDto createPatientDto){
+        return new ResponseEntity<>(patientService.createPatient(createPatientDto) ,HttpStatus.CREATED);
     }
 
 }

@@ -1,10 +1,9 @@
 package com.SpringBootProject.MyHospitalManagementSystem.services;
 
+import com.SpringBootProject.MyHospitalManagementSystem.dto.CreatePatientDto;
 import com.SpringBootProject.MyHospitalManagementSystem.dto.PatientDto;
-import com.SpringBootProject.MyHospitalManagementSystem.entity.Patient;
 
 import java.util.List;
-import java.util.UUID;
 
 
 public interface PatientService {
@@ -13,5 +12,7 @@ public interface PatientService {
 
     PatientDto getPatientById(Long id);
 
-    PatientDto deletePatientById(Long id);
+    void deletePatientById(Long id);
+
+    PatientDto createPatient(CreatePatientDto createPatientDto);
 }
